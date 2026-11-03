@@ -487,10 +487,10 @@
 # print(square)
 
 # Same example using list comprehension
-#
-# square = [i*i for i in range(1,11)]
-# print(square)
+# square = print([i*i for i in range(1,11)])
 
+# Updated in NOV 2026
+# NOTE --> instead of printng in next line use print in list comprehesion line
 #--> both gives out the same output just using list comprehension the program becomes more
 #    effecient and readable
 
@@ -705,7 +705,19 @@
 # print(res)
 
 
+############# sorting a dictionary
 
+            # res = {}
+            # max_key = ""
+            # max_value = float("-inf")
+
+            # for key, value in s.items():
+            #     if value > max_value:
+            #         max_value = value
+            #         max_key = key
+
+            # result[max_key] = max_value
+            # del s[max_key]
 
 
 
@@ -808,7 +820,7 @@
 #    print("Error, not the int type")
 #except ZeroDivisionError:
 #   print("Error, Cant bedivided by Zero")  
-#prnt("Program has ended")
+#print("Program has ended")
 
 
 #--> Statements under else block will run only when  try block throws no exception,

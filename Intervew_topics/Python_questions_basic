@@ -1,0 +1,288 @@
+# Given an integer list nums and an integer target, return the indices of the two numbers that add up to the target.
+
+# Example:
+
+# nums = [2, 7, 11, 15]
+# target = 9
+
+# # Expected output: [0, 1]
+
+# def two_sum(num, target):
+#   i,j = 0,0
+#   res = []
+#   while i < len(nums)-1:
+#     for j in range(i+1, len(nums)):
+#       if nums[j]+ nums[i] == target:
+#         return [i,j]
+#     i+=1
+#   return [0,0]
+# nums = [2, 8, 11, 15]
+# target = 9
+
+# print(two_sum(nums,target))
+
+
+
+
+
+
+
+
+# Q2. Contains Duplicate
+# Easy
+
+# LeetCode #217
+
+# Given an integer list, return True if any value appears at least twice; otherwise, return False.
+
+# nums = [1, 2, 3, 1]
+
+# Expected output: True
+# def duplicate_numbers(nums):
+#   i,j = 0,0
+#   while i< len(nums)-1:
+#     for j in range(i+1, len(nums)):
+#       if nums[i] ==nums[j]:
+#         return True
+#     i+=1
+#   return False
+
+# nums = [1, 2, 3, 2]
+# print(duplicate_numbers(nums))
+
+
+
+
+
+
+
+
+# Q3. Second Largest Distinct Number — Custom interview question
+
+# Now let's practice another nested-loop problem.
+
+# Given:
+
+# nums = [10, 5, 20, 8, 20]
+
+# Expected output:
+
+# 10
+
+# def second_largest(num):
+#   res, second_res = 0,0
+#   i,j = 0,0
+#   temp = []
+#   for i in nums:
+#     res = max(res,i)
+#   print(res)
+#   for i in num:
+#     if i!=res:
+#       temp.append(i)
+#   print(temp)
+#   for j in temp:
+#     second_res = max(j, second_res)
+#   return second_res
+# nums = [5, 5, 5]
+# print(second_largest(nums))
+      
+
+
+
+
+
+
+
+# Q4. First Unique Character — LeetCode #387
+
+# Given a string, find the index of the first character that appears only once.
+
+# Example:
+
+# s = "leetcode"
+
+# Output:
+
+# 0
+
+# Because 'l' appears only once, and its index is 0.
+
+# Another example:
+
+# s = "aabb"
+
+# Output:
+
+# -1
+
+
+# def first_unique(s):
+#   i = 0
+#   for i in range(len(s)):
+#     is_unique = True
+#     for j in range(len(s)):
+#       if i !=j and s[i] == s[j]:
+#         is_unique = False
+#         break
+#     if is_unique:
+#       return i 
+#   return -1
+
+# s = "lleetccoodede"
+# print(first_unique(s))
+
+
+
+
+
+
+
+# Q5. Valid Anagram — LeetCode #242
+
+# Now try the next question.
+
+# Given two strings, return True if they contain exactly the same characters with the same frequencies; otherwise, return False.
+
+# s = "anagram"
+# t = "nagaram"
+
+# Expected output: True
+
+# s = "rat"
+# t = "car"
+
+# Expected output: False
+
+# Rules: Use loops and dictionaries. Don't use Counter() or sorted().
+
+# Write your is_anagram(s, t) function, and I'll review it.
+
+
+# def valid_anagram(s,t):
+#   if len(s)==len(t):
+#     s_list = list(s)
+#     t_list = list(t)
+#     s_list.sort()
+#     t_list.sort()
+
+#     i = 0
+#     while i < len(s_list):
+#       if s_list[i]!= t_list[i]:
+#         return False
+#       i+=1
+#     return True
+#   else:
+#     return False
+
+# s = "anag"
+# t = "gnaa"
+# print(valid_anagram(s,t))
+
+
+
+
+
+
+
+# Q6. Top Two Keys by Value — Custom interview question
+
+# Given this dictionary:
+
+# data = {
+#     "apple": 40,
+#     "banana": 70,
+#     "cherry": 90,
+#     "mango": 60,
+#     "grapes": 80
+# }
+
+# Expected output:
+
+# ["cherry", "grapes"]
+
+# def top_two(s):
+#   res = []
+  
+#   for _ in range(2):
+#     max_value = float("-inf")
+#     max_key = None
+#     for key,value in s.items():
+#       if value > max_value:
+#         max_value = value
+#         max_key = key
+#     res.append(max_key)
+#     data.pop(max_key)
+#   return res
+      
+# data = {
+#     "apple": 40,
+#     "banana": 70,
+#     "cherry": 90,
+#     "mango": 60,
+#     "grapes": 80
+# }
+
+# print(top_two(data))
+
+
+
+
+
+
+
+# Q7. Merge Sorted Array — LeetCode #88
+
+# Given two sorted arrays:
+
+# nums1 = [1, 2, 3]
+# nums2 = [2, 5, 6]
+
+# Expected output:
+
+# [1, 2, 2, 3, 5, 6]
+
+# def merge_array(nums1, nums2):
+#   for i in nums2:
+#     nums1.append(i)
+#   nums1.sort()
+#   return nums1
+
+# nums1 = [1, 2, 3]
+# nums2 = [2, 5, 6]
+
+
+
+
+
+
+
+# print(merge_array(nums1,nums2))
+
+# Q8. Max Consecutive Ones — LeetCode #485
+
+# Given a binary array containing only 0s and 1s, return the maximum number of consecutive 1s.
+
+# Example:
+
+# nums = [1, 1, 0, 1, 1, 1]
+
+# Expected output:
+
+# 3
+
+# def max_nums(nums):
+#   res = 0
+#   temp = 0
+#   for i in range(len(nums)):
+#     if nums[i] == 1:
+#       temp+=1
+#       res = max(temp,res)
+#     else:
+#       temp = 0
+#   return res
+      
+
+# nums = [1, 1, 0,0,0,0,0,0, 1, 1,1, 1,1, 0 ,0 ]
+# print(max_nums(nums))
+
+  
