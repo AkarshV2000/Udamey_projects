@@ -51,10 +51,24 @@
 # print(duplicate_numbers(nums))
 
 
+# Method 2: using Dictionary
+
+# def contains_duplicate(nums):
+#   res = {}
+#   for i in nums:
+#     if i in res:
+#       return True
+#     else:
+#       res[i]=1
+#   return False
 
 
-
-
+'''
+"The first approach uses nested loops to compare each element with every other element, resulting in O(n²) time and O(1) space complexity.
+The second approach uses a dictionary to store previously visited elements and check for duplicates. Dictionary lookups take O(1) average time, so it achieves O(n) time and O(n) space complexity.
+Therefore, the dictionary approach is more efficient for larger datasets, at the cost of additional memory.
+    
+'''
 
 
 # Q3. Second Largest Distinct Number — Custom interview question
